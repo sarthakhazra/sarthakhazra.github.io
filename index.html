@@ -74,35 +74,36 @@
     strong { font-weight: 600; }
 
     .page {
-      max-width: 1120px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 2rem;
+      padding: 0 2.5rem;
       display: grid;
       grid-template-columns: 250px minmax(0, 1fr);
       gap: 4rem;
     }
 
     /* Sidebar */
-    .side { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 3.5rem 0 2rem; display: flex; flex-direction: column; }
+    .side { align-self: start; padding: 2.6rem 0 2rem; display: flex; flex-direction: column; }
+    @media (min-width: 901px) and (min-height: 640px) { .side { position: sticky; top: 0; } }
 
     .side img {
-      width: 132px;
-      height: 132px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       object-fit: cover;
       object-position: center 20%;
       display: block;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
       background: var(--bg-subtle);
     }
 
     .side h1 { font-size: 1.55rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
-    .side .role { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0.5rem 0 1.1rem; }
+    .side .role { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin: 0.4rem 0 0.9rem; }
 
-    .side .links { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.92rem; font-weight: 500; }
+    .side .links { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.9rem; font-weight: 500; }
 
-    .side nav { margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
-    .side nav ul { list-style: none; display: flex; flex-direction: column; gap: 0.15rem; }
+    .side nav { margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .side nav ul { list-style: none; display: flex; flex-direction: column; gap: 0; }
     .side nav a { color: var(--text-secondary); font-size: 0.9rem; display: block; padding: 0.1rem 0; }
     .side nav a:hover, .side nav a.on { color: var(--text-primary); text-decoration: none; }
     .side nav a.on { font-weight: 500; }
@@ -122,8 +123,9 @@
 
     .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
 
-    .pencil { margin: auto 0 0; padding-top: 1.6rem; }
-    .pencil canvas { width: 170px; height: 170px; display: block; }
+    .pencil { margin: 1.4rem 0 0; display: none; }
+    @media (min-width: 901px) and (min-height: 860px) { .pencil { display: block; } }
+    .pencil canvas { width: 150px; height: 150px; display: block; }
     .pencil figcaption { font-size: 0.72rem; color: var(--text-secondary); margin-top: 0.2rem; }
 
     /* Content */
@@ -351,11 +353,9 @@
       .page { grid-template-columns: 1fr; gap: 0; padding: 0 1.3rem; }
       .side { position: static; height: auto; overflow: visible; padding: 2.2rem 0 1.4rem; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 1.2rem; }
       .side img { width: 104px; height: 104px; margin: 0; grid-row: span 3; }
-      .side .links { flex-direction: row; flex-wrap: wrap; gap: 0.2rem 1rem; }
       .side nav { grid-column: 1 / -1; margin-top: 1.2rem; padding-top: 0.9rem; }
       .side nav ul { flex-direction: row; flex-wrap: wrap; gap: 0.2rem 1.1rem; }
       .theme-btn { grid-column: 1 / -1; justify-self: start; margin-top: 0.9rem; }
-      .pencil { display: none; }
       main { padding-top: 2.2rem; }
     }
 
