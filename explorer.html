@@ -56,11 +56,11 @@
     :root { --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --serif: var(--sans); }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; font-size: clamp(15px, 0.3vw + 11.5px, 19px); }
 
     body {
       font-family: var(--sans);
-      font-size: 16px;
+      font-size: 1rem;
       line-height: 1.7;
       background: var(--bg-main);
       color: var(--text-primary);
@@ -528,7 +528,8 @@
     #playground .ee-btn { border-radius: 8px; }
 
 
-    .solo { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+    .solo { max-width: 78rem; margin: 0 auto; padding: 0 clamp(1.2rem, 5vw, 5rem); }
+    @media (min-width: 821px) { .solo .ee-fig { height: clamp(340px, 64vh, 760px); } }
     .solo-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--border); }
     .solo-top a { color: var(--text-secondary); font-size: 0.92rem; font-weight: 500; }
     .solo-top a:hover { color: var(--accent); text-decoration: none; }
